@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>현대캐피탈 Vibe SQL</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css" />
+    <style>
+      :root {
+        --bg: #fafafa;
+        --surface: #ffffff;
+        --border: #e5e7eb;
+        --text: #111827;
+        --text-muted: #6b7280;
+        --accent: #2563eb;
+
+        --cat-lecture: #3b82f6;
+        --cat-practice: #10b981;
+        --cat-review: #f59e0b;
+        --cat-demo: #a855f7;
+        --cat-setup: #64748b;
+        --cat-project: #475569;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          "Pretendard Variable",
+          Pretendard,
+          -apple-system,
+          BlinkMacSystemFont,
+          system-ui,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        font-size: 15px;
+        -webkit-font-smoothing: antialiased;
+      }
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 40px 24px 80px;
+      }
+
+      header.hero {
+        margin-bottom: 48px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      header.hero .eyebrow {
+        font-size: 12px;
+        color: var(--accent);
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        margin-bottom: 10px;
+      }
+      header.hero h1 {
+        margin: 0 0 10px;
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      header.hero .subtitle {
+        color: var(--text-muted);
+        font-size: 15px;
+        margin: 0;
+      }
+
+      section {
+        margin-bottom: 56px;
+      }
+      section > h2 {
+        font-size: 20px;
+        font-weight: 700;
+        margin: 0 0 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      section > h2::before {
+        content: "";
+        width: 4px;
+        height: 20px;
+        background: var(--accent);
+        border-radius: 2px;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+      }
+      .info-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px 18px;
+      }
+      .info-card .label {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+      }
+      .info-card .value {
+        font-weight: 600;
+        font-size: 15px;
+      }
+
+      .handover-block {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 18px 22px;
+        margin-bottom: 12px;
+      }
+      .handover-block h3 {
+        margin: 0 0 10px;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .handover-block ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+      .handover-block li {
+        margin-bottom: 4px;
+      }
+      .note {
+        color: var(--text-muted);
+        font-size: 13px;
+        font-style: italic;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        margin-bottom: 16px;
+        background: var(--surface);
+      }
+      .table-wrap .table-title {
+        font-weight: 700;
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--border);
+        background: #f9fafb;
+        font-size: 14px;
+      }
+      table.curriculum {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      table.curriculum th,
+      table.curriculum td {
+        padding: 11px 16px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+      }
+      table.curriculum th {
+        background: #f9fafb;
+        font-weight: 600;
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+      table.curriculum tbody tr:last-child td {
+        border-bottom: none;
+      }
+      table.curriculum tbody tr:hover {
+        background: #f9fafb;
+      }
+      table.curriculum td:first-child {
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .resources {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .resources li {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin-bottom: 8px;
+      }
+      .resources li strong {
+        color: var(--accent);
+        margin-right: 8px;
+      }
+      .resources li .desc {
+        color: var(--text-muted);
+        font-size: 14px;
+      }
+      .resources a {
+        color: var(--accent);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+      }
+      .resources a:hover {
+        border-bottom-color: var(--accent);
+      }
+
+      .tabs {
+        display: flex;
+        gap: 4px;
+        background: #f3f4f6;
+        padding: 4px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        width: fit-content;
+      }
+      .tab-btn {
+        padding: 9px 22px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-muted);
+        border-radius: 7px;
+        font-family: inherit;
+        transition: all 0.15s;
+      }
+      .tab-btn.active {
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      }
+      .tab-panel {
+        display: none;
+      }
+      .tab-panel.active {
+        display: block;
+      }
+
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 20px;
+        padding: 12px 18px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        font-size: 13px;
+      }
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .legend-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+      }
+
+      .period-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px 22px;
+        margin-bottom: 14px;
+      }
+      .period-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+      }
+      .period-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .period-num {
+        background: var(--accent);
+        color: #fff;
+        font-weight: 700;
+        font-size: 13px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        white-space: nowrap;
+      }
+      .period-title {
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .period-total {
+        color: var(--text-muted);
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .time-bar {
+        display: flex;
+        height: 34px;
+        border-radius: 6px;
+        overflow: hidden;
+        margin-bottom: 14px;
+        background: #f3f4f6;
+      }
+      .time-seg {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        min-width: 28px;
+        padding: 0 4px;
+        border-right: 1px solid rgba(255, 255, 255, 0.4);
+      }
+      .time-seg:last-child {
+        border-right: none;
+      }
+      .cat-lecture {
+        background: var(--cat-lecture);
+      }
+      .cat-practice {
+        background: var(--cat-practice);
+      }
+      .cat-review {
+        background: var(--cat-review);
+      }
+      .cat-demo {
+        background: var(--cat-demo);
+      }
+      .cat-setup {
+        background: var(--cat-setup);
+      }
+      .cat-project {
+        background: var(--cat-project);
+      }
+
+      .activity-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 4px;
+      }
+      .activity-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 14px;
+        padding: 5px 0;
+      }
+      .activity-list .dur {
+        font-weight: 700;
+        color: #fff;
+        min-width: 46px;
+        text-align: center;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 12px;
+        line-height: 1.5;
+        flex-shrink: 0;
+      }
+      .activity-list .text {
+        flex: 1;
+        padding-top: 1px;
+      }
+      .activity-list .sub {
+        display: block;
+        color: var(--text-muted);
+        font-size: 13px;
+        margin-top: 4px;
+        padding-left: 10px;
+        border-left: 2px solid var(--border);
+      }
+
+      .attachments {
+        margin-bottom: 12px;
+      }
+      .attachment {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #f3f4f6;
+        padding: 4px 10px;
+        border-radius: 5px;
+        font-size: 12.5px;
+        color: var(--text-muted);
+        margin: 0 6px 4px 0;
+        border: 1px solid var(--border);
+      }
+
+      footer {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 13px;
+      }
+
+      @media (max-width: 600px) {
+        header.hero h1 {
+          font-size: 24px;
+        }
+        .container {
+          padding: 24px 16px 60px;
+        }
+        .time-seg {
+          font-size: 10px;
+          min-width: 22px;
+        }
+        .tabs {
+          width: 100%;
+        }
+        .tab-btn {
+          flex: 1;
+          padding: 9px 10px;
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="hero">
+        <h1>현대캐피탈 Vibe SQL</h1>
+        <p class="subtitle">생성형 AI를 활용한 SQL · MariaDB + HeidiSQL + 생성형 AI모델(Claude, Gemini 등)</p>
+      </header>
+
+      <section>
+        <h2>수업 정보</h2>
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="label">대상 기업</div>
+            <div class="value">(주) 현대캐피탈</div>
+          </div>
+          <div class="info-card">
+            <div class="label">교육생</div>
+            <div class="value">비 IT 직군</div>
+          </div>
+          <div class="info-card">
+            <div class="label">교육 내용</div>
+            <div class="value">생성형 AI를 활용한 SQL</div>
+          </div>
+          <div class="info-card">
+            <div class="label">교육 도구</div>
+            <div class="value">MariaDB + HeidiSQL + 생성형 AI모델(Claude, Gemini 등)</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>커리큘럼</h2>
+
+        <div class="table-wrap">
+          <div class="table-title">1일차</div>
+          <table class="curriculum">
+            <thead>
+              <tr>
+                <th>교시</th>
+                <th>내용</th>
+                <th>사용 데이터</th>
+                <th>비고</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1교시</td>
+                <td>강사소개 및 MariaDB 설치</td>
+                <td>1일차 Practice DB</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>2교시</td>
+                <td>SQL 기본 및 SELECT 맛보기</td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>3교시</td>
+                <td>SELECT 구문의 실행순서, SQL 리터러시 기르기</td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>4교시</td>
+                <td>조건부 필터링</td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>5교시</td>
+                <td>정렬과 제한</td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>6교시</td>
+                <td>그룹 분석</td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>7교시</td>
+                <td>JOIN (INNER, LEFT)</td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>8교시</td>
+                <td>AI를 활용한 대시보드 제작</td>
+                <td></td>
+                <td>무료 Claude 사용( <a href="https://claude.ai/share/35ad6bb4-392e-4129-8845-fa0e68df825a">예: 가계부 웹앱</a> )</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-title">2일차</div>
+          <table class="curriculum">
+            <thead>
+              <tr>
+                <th>교시</th>
+                <th>내용</th>
+                <th>사용 데이터</th>
+                <th>비고</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1교시</td>
+                <td>지난날 복습 및 실무에서 자주 쓰이는 함수 (CASE WHEN 중심)</td>
+                <td>2일차 실습 DB</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>2교시</td>
+                <td>실무 SQL 연습 1</td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>3교시</td>
+                <td>서브쿼리와 윈도우 함수</td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>4교시</td>
+                <td>실무 SQL 연습 2</td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>5교시</td>
+                <td>실무 SQL 연습 3, AI를 활용한 데이터 분석</td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>6교시</td>
+                <td>프로젝트</td>
+                <td>2일차 Project DB</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>7교시</td>
+                <td>프로젝트</td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>8교시</td>
+                <td>프로젝트, 마무리</td>
+                <td></td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>교시별 시간표</h2>
+
+        <div class="legend">
+          <div class="legend-item"><span class="legend-dot cat-lecture"></span>강의·설명</div>
+          <div class="legend-item"><span class="legend-dot cat-practice"></span>실습</div>
+          <div class="legend-item"><span class="legend-dot cat-review"></span>풀이·리뷰</div>
+          <div class="legend-item"><span class="legend-dot cat-demo"></span>시연·쉬어가기</div>
+          <div class="legend-item"><span class="legend-dot cat-setup"></span>세팅·환경</div>
+          <div class="legend-item"><span class="legend-dot cat-project"></span>프로젝트</div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="day1">1일차 · AI와 함께하는 SQL 입문</button>
+          <button class="tab-btn" data-tab="day2">2일차 · 실무 SQL 마스터하기</button>
+        </div>
+
+        <div class="tab-panel active" id="day1">
+          <div class="period-card">
+            <div class="period-header">
+              <div class="period-badge"><span class="period-num">1교시</span><span class="period-title">오리엔테이션 &amp; 환경 세팅</span></div>
+              <div class="period-total">총 50분</div>
+            </div>
+            <div class="time-bar">
+              <div class="time-seg cat-lecture" style="flex: 10">10</div>
+              <div class="time-seg cat-setup" style="flex: 10">10</div>
+              <div class="time-seg cat-demo" style="flex: 10">10</div>
+              <div class="time-seg cat-setup" style="flex: 20">20</div>
+            </div>
+            <ul class="activity-list">
+              <li><span class="dur cat-lecture">10분</span><span class="text">강사소개 및 AI 시대의 SQL</span></li>
+              <li><span class="dur cat-setup">10분</span><span class="text">환경소개</span></li>
+              <li><span class="dur cat-demo">10분</span><span class="text">아이스 브레이킹 및 설문 결과 공유</span></li>
+              <li>
+                <span class="dur cat-setup">20분</span
+                ><span class="text"
+                  >환경 세팅
+                  <span class="sub">MariaDB 설치 / SQL 넣어놓기 / Gemini 혹은 Claude 로그인 (개인 Google 계정)</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="period-card">
+            <div class="period-header">
+              <div class="period-badge"><span class="period-num">2교시</span><span class="period-title">SQL 맛보기 &amp; AI 활용 실습</span></div>
+              <div class="period-total">총 45분</div>
+            </div>
+            <div class="attachments">
+              <span class="attachment">📎 1일차_practice_db_setup.sql</span>
+              <span class="attachment">📎 1일차_practice_db_data.xlsx</span>
+            </div>
+            <div class="time-bar">
+              <div class="time-seg cat-lecture" style="flex: 10">10</div>
+              <div class="time-seg cat-lecture" style="flex: 10">10</div>
+              <div class="time-seg cat-setup" style="flex: 5">5</div>
+              <div class="time-seg cat-practice" style="flex: 15">15</div>
+              <div class="time-seg cat-review" style="flex: 5">5</div>
+            </div>
+            <ul class="activity-list">
+              <li><span class="dur cat-lecture">10분</span><span class="text">교안 : AI 시대, 어디에 집중해야 하는가?</span></li>
+              <li><span class="dur cat-lecture">10분</span><span class="text">교안 : 데이터와 SQL</span></li>
+              <li><span class="dur cat-setup">5분</span><span class="text">MariaDB 실행 · practice 데이터 넣기</span></li>
+              <li><span class="dur cat-practice">15분</span><span class="text">실습 1 : AI를 활용한 SQL 문 짜보기</span></li>
+              <li><span class="dur cat-review">5분</span><span class="text">간단 풀이</span></li>
+            </ul>
+          </div>
+
+          <div class="period-card">
+            <div class="period-header">
+              <div class="period-badge"><span class="period-num">3교시</span><span class="period-title">SQL 작성법 &amp; 리터러시</span></div>
+              <div class="period-total">총 40분</div>
+            </div>
+            <div class="time-bar">
+              <div class="time-seg cat-lecture" style="flex: 10">10</div>
+              <div class="time-seg cat-lecture" style="flex: 10">10</div>
+              <div class="time-seg cat-practice" style="flex: 15">15</div>
+              <div class="time-seg cat-review" style="flex: 5">5</div>
+            </div>
+            <ul class="activity-list">
+              <li><span class="dur cat-lecture">10분</span><span class="text">SQL 작성 방법</span></li>
+              <li><span class="dur cat-lecture">10분</span><span class="text">작성 유의사항</span></li>
+              <li><span class="dur cat-practice">15분</span><span class="text">실습 2 : SQL 리터러시 기르기</span></li>
+              <li>
+                <span class="dur cat-review">5분</span
+                ><span class="text"
+                  >간단 풀이
+                  <span class="sub">점심시간이라 조금 일찍 끝내기</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="period-card">
+            <div class="period-header">
+              <div class="period-badge"><span class="period-num">4교시</span><span class="period-title">조건부 필터링</span></div>
+              <div class="period-total">총 50분</div>
+            </div>
+            <div class="time-bar">
+              <div class="time-seg cat-demo" style="flex: 10">10</div>
+              <div class="time-seg cat-lecture" style="flex: 10">10</div>
+              <div class="time-seg cat-lecture" style="flex: 10">10</div>
+              <div class="time-seg cat-practice" style="flex: 15">15</div>
+              <div class="time-seg cat-review" style="flex: 5">5</div>
+            </div>
+            <ul class="activity-list">
+              <li><span class="dur cat-demo">10분</span><span class="text">쉬어가기 : Claude로 로컬 MariaDB 접속하여 SQL 사용 시연</span></li>
+              <li><span class="dur cat-lecture">10분</span><span class="text">조건부 필터링</span></li>
+              <li><span class="dur cat-lecture">10분</span><span class="text">연산자 설명</span></li>
+              <li><span class="dur cat-practice">15분</span><span class="text">실습 3 : SELECT 와 조건부 필터링</span></li>
+              <li>
+                <span class="dur cat-review">5분</span
+                ><span class="text"
+                  >간단 풀이
+                  <span class="sub">이후 쉬는시간 일찍</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="period-card">
+            <div class="period-header">
+              <div class="period-badge"><span class="period-num">5교시</span><span class="period-title">정렬·제한 &amp; 집계</span></div>
+              <div class="period-total">총 40분</div>
+            </div>
+            <div class="time-bar">
+              <div class="time-seg cat-lecture" style="flex: 10">10</div>
+              <div class="time-seg cat-practice" style="flex: 15">15</div>
+              <div class="time-seg cat-review" style="flex: 5">5</div>
+              <div class="time-seg cat-lecture" style="flex: 10">10</div>
+            </div>
+            <ul class="activity-list">
+              <li><span class="dur cat-lecture">10분</span><span class="text">정렬과 제한</span></li>
+              <li><span class="dur cat-practice">15분</span><span class="text">정렬과 제한 실습</span></li>
+              <li><span class="dur cat-review">5분</span><span class="text">정렬과 제한 풀이</span></li>
+              <li><span class="dur cat-lecture">10분</span><span class="text">집계 함수</span></li>
+            </ul>
+          </div>
+
+          <div class="period-card">
+            <div class="period-header">
+              <div class="period-badge"><span class="period-num">6교시</span><span class="period-title">그룹 분석</span></div>
+              <div class="period-total">총 50분</div>
+            </div>
+            <div class="time-bar">
+              <div class="time-seg cat-lecture" style="flex: 15">15</div>
+              <div class="time-seg cat-lecture" style="flex: 10">10</div>
+              <div class="time-seg cat-practice" style="flex: 5">5</div>
+              <div class="time-seg cat-practice" style="flex: 15">15</div>
+              <div class="time-seg cat-review" style="flex: 5">5</div>
+            </div>
+            <ul class="activity-list">
+              <li><span class="dur cat-lecture">15분</span><span class="text">그룹 분석</span></li>
+              <li><span class="dur cat-lecture">10분</span><span class="text">HAVING 절</span></li>
+              <li><span class="dur cat-practice">5분</span><span class="text">그룹분석 예제 같이 해보기</span></li>
+              <li><span class="dur cat-practice">15분</span><span class="text">실습 5 : 그룹분석 실습</span></li>
+              <li><span class="dur cat-review">5분</span><span class="text">풀이</span></li>
+            </ul>
+          </div>
+
+          <div class="period-card">
+            <div class="period-header">
+              <div class="period-badge"><span class="period-num">7교시</span><span class="period-title">JOIN</span></div>
+              <div class="period-total">총 45분</div>
+            </div>
+            <div class="time-bar">
+              <div class="time-seg cat-lecture" style="flex: 20">20</div>
+              <div class="time-seg cat-practice" style="flex: 5">5</div>
+              <div class="time-seg cat-practice" style="flex: 15">15</div>
+              <div class="time-seg cat-review" style="flex: 5">5</div>
+            </div>
+            <ul class="activity-list">
+              <li><span class="dur cat-lecture">20분</span><span class="text">JOIN 설명</span></li>
+              <li><span class="dur cat-practice">5분</span><span class="text">JOIN 예제 같이 풀어보기</span></li>
+              <li><span class="dur cat-practice">15분</span><span class="text">JOIN 실습</span></li>
+              <li><span class="dur cat-review">5분</span><span class="text">문제 풀이</span></li>
+            </ul>
+          </div>
+
+          <div class="period-card">
+            <div class="period-header">
+              <div class="period-badge"><span class="period-num">8교시</span><span class="period-title">AI로 인터랙티브 대시보드 만들기</span></div>
+              <div class="period-total">총 45분</div>
+            </div>
+            <div class="time-bar">
+              <div class="time-seg cat-demo" style="flex: 10">10</div>
+              <div class="time-seg cat-practice" style="flex: 15">15</div>
+              <div class="time-seg cat-demo" style="flex: 10">10</div>
+              <div class="time-seg cat-lecture" style="flex: 10">10</div>
+            </div>
+            <ul class="activity-list">
+              <li><span class="dur cat-demo">10분</span><span class="text">아주 간단한 Vibe Coding 시연</span></li>
+              <li><span class="dur cat-practice">15분</span><span class="text">실습 : 단일 HTML 파일로 가계부 / 일정관리 / Todo 앱 등 만들어보기
+                ( <a href="https://claude.ai/share/35ad6bb4-392e-4129-8845-fa0e68df825a">예: 가계부 웹앱</a> )
+              </span></li>
+              <li><span class="dur cat-demo">10분</span><span class="text">Gemini Canvas로 인터랙티브 대시보드 만들기 시연 
+                ( <a href="https://gemini.google.com/share/feecd98d4c22">예: 경영실적분석 대시보드 </a> )
+                
+              </span></li>
+              <li>
+                <span class="dur cat-lecture">10분</span
+                ><span class="text"
+                  >이슈 : 데이터 첨부가 어려울 때
+                  <span class="sub">데이터 구조를 알려주고 그때그때 분석 가능한 대시보드 만들기 · 더미데이터 + 메타데이터로 HTML 대시보드</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="day2">
+          <div class="period-card">
+            <div class="period-header">
+              <div class="period-badge"><span class="period-num">1교시</span><span class="period-title">복습 &amp; 실무 함수 리뷰</span></div>
+              <div class="period-total">총 50분</div>
+            </div>
+            <div class="time-bar">
+              <div class="time-seg cat-review" style="flex: 25">25</div>
+              <div class="time-seg cat-lecture" style="flex: 10">10</div>
+              <div class="time-seg cat-practice" style="flex: 15">15</div>
+            </div>
+            <ul class="activity-list">
+              <li><span class="dur cat-review">25분</span><span class="text">전날 리뷰 및 Q&amp;A</span></li>
+              <li><span class="dur cat-lecture">10분</span><span class="text">실무에서 자주 쓰이는 함수 리뷰 (CASE WHEN 중심)</span></li>
+              <li><span class="dur cat-practice">15분</span><span class="text">실습 1-7 : 실무에서 자주 쓰이는 함수</span></li>
+            </ul>
+          </div>
+
+          <div class="period-card">
+            <div class="period-header">
+              <div class="period-badge"><span class="period-num">2~3교시</span><span class="period-title">서브쿼리 &amp; 윈도우 함수 · lab 1·2</span></div>
+              <div class="period-total">총 90분</div>
+            </div>
+            <div class="time-bar">
+              <div class="time-seg cat-practice" style="flex: 10">10</div>
+              <div class="time-seg cat-review" style="flex: 10">10</div>
+              <div class="time-seg cat-lecture" style="flex: 10">10</div>
+              <div class="time-seg cat-practice" style="flex: 5">5</div>
+              <div class="time-seg cat-review" style="flex: 5">5</div>
+              <div class="time-seg cat-lecture" style="flex: 15">15</div>
+              <div class="time-seg cat-practice" style="flex: 5">5</div>
+              <div class="time-seg cat-practice" style="flex: 20">20</div>
+              <div class="time-seg cat-review" style="flex: 10">10</div>
+            </div>
+            <ul class="activity-list">
+              <li><span class="dur cat-practice">10분</span><span class="text">lab 1 시작 — 직접 풀게 하기</span></li>
+              <li>
+                <span class="dur cat-review">10분</span
+                ><span class="text"
+                  >풀이
+                  <span class="sub">1-5는 풀기 어려움</span>
+                </span>
+              </li>
+              <li><span class="dur cat-lecture">10분</span><span class="text">서브쿼리</span></li>
+              <li><span class="dur cat-practice">5분</span><span class="text">서브쿼리 연습</span></li>
+              <li><span class="dur cat-review">5분</span><span class="text">1-5 풀어보기</span></li>
+              <li><span class="dur cat-lecture">15분</span><span class="text">윈도우 함수</span></li>
+              <li><span class="dur cat-practice">5분</span><span class="text">윈도우 함수 연습</span></li>
+              <li><span class="dur cat-practice">20분</span><span class="text">lab 2 실습</span></li>
+              <li><span class="dur cat-review">10분</span><span class="text">lab 2 풀이</span></li>
+            </ul>
+          </div>
+
+          <div class="period-card">
+            <div class="period-header">
+              <div class="period-badge"><span class="period-num">4교시</span><span class="period-title">lab 2 마무리 &amp; Vibe Coding 시연</span></div>
+              <div class="period-total">총 45분</div>
+            </div>
+            <div class="time-bar">
+              <div class="time-seg cat-demo" style="flex: 10">10</div>
+              <div class="time-seg cat-practice" style="flex: 30">30</div>
+              <div class="time-seg cat-review" style="flex: 5">5</div>
+            </div>
+            <ul class="activity-list">
+              <li><span class="dur cat-demo">10분</span><span class="text">쉬어가기 · Vibe Coding 시연 (Claude Code)</span></li>
+              <li><span class="dur cat-practice">30분</span><span class="text">lab 2 풀기</span></li>
+              <li><span class="dur cat-review">5분</span><span class="text">lab 2 풀이</span></li>
+            </ul>
+          </div>
+
+          <div class="period-card">
+            <div class="period-header">
+              <div class="period-badge"><span class="period-num">5교시</span><span class="period-title">lab 3 &amp; AI 활용 데이터 분석</span></div>
+              <div class="period-total">총 45분</div>
+            </div>
+            <div class="time-bar">
+              <div class="time-seg cat-practice" style="flex: 20">20</div>
+              <div class="time-seg cat-review" style="flex: 10">10</div>
+              <div class="time-seg cat-demo" style="flex: 15">15</div>
+            </div>
+            <ul class="activity-list">
+              <li><span class="dur cat-practice">20분</span><span class="text">lab 3 풀기</span></li>
+              <li><span class="dur cat-review">10분</span><span class="text">lab 3 풀이</span></li>
+              <li><span class="dur cat-demo">15분</span><span class="text">AI를 활용한 데이터 분석</span></li>
+            </ul>
+          </div>
+
+          <div class="period-card">
+            <div class="period-header">
+              <div class="period-badge"><span class="period-num">6교시</span><span class="period-title">자율 프로젝트</span></div>
+              <div class="period-total">총 50분</div>
+            </div>
+            <div class="time-bar">
+              <div class="time-seg cat-project" style="flex: 50">50</div>
+            </div>
+            <ul class="activity-list">
+              <li><span class="dur cat-project">50분</span><span class="text">자율 프로젝트</span></li>
+            </ul>
+          </div>
+
+          <div class="period-card">
+            <div class="period-header">
+              <div class="period-badge"><span class="period-num">7교시</span><span class="period-title">자율 프로젝트</span></div>
+              <div class="period-total">총 50분</div>
+            </div>
+            <div class="time-bar">
+              <div class="time-seg cat-project" style="flex: 50">50</div>
+            </div>
+            <ul class="activity-list">
+              <li><span class="dur cat-project">50분</span><span class="text">자율 프로젝트</span></li>
+            </ul>
+          </div>
+
+          <div class="period-card">
+            <div class="period-header">
+              <div class="period-badge"><span class="period-num">8교시</span><span class="period-title">프로젝트 마무리</span></div>
+              <div class="period-total">총 30분</div>
+            </div>
+            <div class="time-bar">
+              <div class="time-seg cat-project" style="flex: 20">20</div>
+              <div class="time-seg cat-setup" style="flex: 10">10</div>
+            </div>
+            <ul class="activity-list">
+              <li><span class="dur cat-project">20분</span><span class="text">프로젝트 마무리</span></li>
+              <li><span class="dur cat-setup">10분</span><span class="text">로그아웃 및 세팅</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer>생성형 AI를 활용한 SQL · 현대캐피탈 · 인수인계 문서</footer>
+    </div>
+
+    <script>
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tabId = btn.dataset.tab;
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === tabId));
+        });
+      });
+    </script>
+  </body>
+</html>
